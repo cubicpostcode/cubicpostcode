@@ -1,0 +1,421 @@
+<!--
+Imagined by AI
+
+Build a self-contained, offline HTML site called Astro Bluff.
+Create a witty, evidence-minded social almanac that brings together
+Western astrology, astronomy, music theory and conversational vocabulary.
+Write for scientifically curious adults who enjoy learning and meeting people.
+
+Use a refined celestial observatory aesthetic with deep plum, gold and
+lilac, elegant typography, responsive navigation and original SVG artwork.
+Include an instant birthday-to-Sun-sign lookup, a zodiac atlas, an
+interactive music lab with playable intervals and chords, vocabulary cards,
+social conversation prompts and a working quiz with feedback and replay.
+
+Add an evidence lab that explains relevant research, links to primary
+sources and illustrates statistical pitfalls. Distinguish astronomical
+facts from astrological symbolism and avoid presenting compatibility
+predictions as scientifically established.
+
+Create a compatibility studio with two editable sets of planetary
+placements, a synastry wheel and explanations of angular aspects.
+Illustrate fictional encounters involving dates, parties, friendship,
+texting and domestic life with original humorous drawings and dialogue.
+Draw on the compact teaching format of Joe Bennett's music guide and
+the observation of everyday social awkwardness in Rob Temple's work.
+Keep all wording and illustrations original.
+
+Deliver one HTML file with embedded CSS and JavaScript, no required
+network services or external assets, accessible controls and responsive
+layouts. Test navigation, calculations, quiz progression and chart aspects.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astro Bluff — The Evidence-Minded Social Almanac</title>
+<style>
+:root{color-scheme:dark;--bg:#15121d;--panel:#211c2c;--line:#393144;--ink:#f5eddd;--muted:#b9aec4;--gold:#e5bc79;--lilac:#c5aff4;--pink:#e5a9b9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif}button,input,select{font:inherit}button,a,select{cursor:pointer}button{color:inherit}a{color:var(--gold)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.shell{max-width:1480px;margin:auto;display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}.rail{border-right:1px solid var(--line);padding:30px 19px;position:sticky;top:0;height:100vh;background:#191520;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;color:var(--gold);margin-bottom:42px}.brand svg{width:43px;flex:none}.brand b{font:600 22px/1.1 Georgia,serif;color:var(--ink)}.brand small,.eyebrow{display:block;text-transform:uppercase;letter-spacing:.17em;font-size:10px;font-weight:700;color:var(--gold)}.brand small{font-size:8px;margin-top:5px;letter-spacing:.14em}.rail .eyebrow{color:var(--muted);padding:0 12px;margin-bottom:12px}.nav{display:grid;gap:6px}.nav button{background:transparent;border:1px solid transparent;text-align:left;padding:10px 12px;border-radius:10px;color:var(--muted);display:flex;align-items:center;gap:12px}.nav button span{font-size:20px;width:24px;text-align:center}.nav button.active,.nav button:hover{background:#30263c;color:var(--ink);border-color:#4c3a59}.railfoot{margin-top:auto;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding:16px 10px}
+main{min-width:0;padding:26px clamp(18px,3.4vw,56px) 48px;background:radial-gradient(ellipse at 75% 0%,#34243e 0%,transparent 42%)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.top .eyebrow{color:var(--muted)}.edition{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:11px;color:var(--muted)}
+.hero{position:relative;overflow:hidden;border:1px solid #58445b;border-radius:22px;background:radial-gradient(ellipse at 82% 45%,#483453 0%,#281e34 40%,#211a2b 75%);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;min-height:365px;padding:clamp(22px,3vw,44px);gap:10px}.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#e6cba3 1px,transparent 1px),radial-gradient(#a991c7 1px,transparent 1px);background-size:67px 79px,97px 111px;opacity:.23}.hero-copy,.orbit{position:relative}.tag{display:inline-flex;align-items:center;gap:7px;border:1px solid #69516b;background:#33273c;border-radius:99px;padding:4px 11px;color:var(--gold);font-size:11px;font-weight:650;letter-spacing:.08em;text-transform:uppercase}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.13}h1{font-size:clamp(36px,4.7vw,76px);letter-spacing:-.055em;margin:18px 0 13px}h1 em{font-weight:400;color:var(--gold)}.hero p{color:var(--muted);max-width:470px;font-size:16px}.orbit svg{display:block;width:100%;max-height:360px}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:30px 0 14px}.section-head h2{font-size:clamp(25px,2.6vw,38px);letter-spacing:-.035em}.section-head small{color:var(--muted);font-size:12px}
+.lookup{border:1px solid #67523e;border-radius:16px;background:linear-gradient(110deg,#302638,#241e2d);padding:19px 22px;margin-top:18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.lookup h2{font-size:25px}.lookup p,.muted{color:var(--muted);font-size:13px}.fields{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}select,input{background:#1b1723;border:1px solid #51445d;color:var(--ink);border-radius:9px;padding:9px 12px;min-width:0}.primary{background:var(--gold);color:#251b19;border:0;border-radius:9px;padding:10px 16px;font-weight:700}.primary:hover{background:#f6ce8f}.result{width:100%;border-top:1px solid var(--line);padding-top:12px;color:var(--ink)}.result:empty{display:none}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card,.box{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:19px}.card{display:flex;flex-direction:column;align-items:flex-start;gap:9px}.card h3{font-size:25px}.card p{font-size:14px;color:var(--muted)}.icon{height:54px;width:54px;display:grid;place-items:center;border-radius:14px;background:#392c43;color:var(--gold);font:30px Georgia,serif}.card:nth-child(2) .icon{color:var(--lilac);background:#32283f}.card:nth-child(3) .icon{color:var(--pink);background:#3d2938}.linkbtn{padding:0;background:none;border:0;color:var(--gold);font-weight:650;text-align:left;margin-top:auto}.linkbtn:hover{text-decoration:underline}
+.word{margin-top:18px;display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:15px;padding:17px 20px;background:#211b2a}.word strong{font:italic 26px Georgia,serif;color:var(--lilac)}.word .linkbtn{margin-left:auto;margin-top:0}.hidden{display:none!important}.view{margin-top:26px}.view>h2{font-size:36px;margin-bottom:8px}.view>p{color:var(--muted);margin-bottom:20px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.box h3{font-size:24px;margin:7px 0}.box p{color:var(--muted)}.box .quote{font:italic 21px/1.45 Georgia,serif;color:var(--ink);margin:12px 0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{background:#2d2437;border:1px solid #51415c;padding:7px 12px;border-radius:99px}.chip.selected{background:var(--gold);color:#241b16}.keys{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0}.key{border:1px solid #625171;background:#30263a;border-radius:7px;padding:12px 9px;min-width:38px}.key:hover,.key.playing{background:var(--gold);color:#211824}.note{font-size:12px;color:var(--muted);margin-top:12px}.quiz-options{display:grid;gap:8px;margin:12px 0}.quiz-options button{background:#2c2436;border:1px solid #51415c;border-radius:8px;padding:9px;text-align:left}.foot{border-top:1px solid var(--line);margin-top:30px;padding-top:15px;color:var(--muted);font-size:12px}.foot summary{cursor:pointer;color:var(--gold)}.foot li{margin:5px 0}
+@media(max-width:950px){.shell{grid-template-columns:70px minmax(0,1fr)}.rail{padding:20px 9px;align-items:center}.brand{margin-bottom:26px}.brand div,.rail .eyebrow,.nav button b,.railfoot{display:none}.nav button{padding:10px}.hero{min-height:300px}}
+@media(max-width:650px){.shell{display:block}.rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);display:block;padding:12px 15px}.brand{margin:0 0 10px}.brand div{display:block}.brand svg{width:32px}.nav{display:flex;justify-content:space-between}.nav button{padding:5px 9px}.hero{grid-template-columns:1fr;padding:23px}.orbit svg{max-height:220px}.cards,.grid2{grid-template-columns:1fr}.fields{margin-left:0}.top{margin-bottom:12px}main{padding:16px}.section-head small{display:none}.word{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important}}
+.prob-track{height:14px;border-radius:20px;background:#40344a;overflow:hidden;margin:12px 0}.prob-track>div{height:100%;width:0;background:linear-gradient(90deg,var(--lilac),var(--gold));border-radius:20px}.quiz-options button.selected{background:var(--gold);color:#241b16}.quiz-options button:disabled{cursor:default}.box>a{display:inline-block;margin-top:12px}.box input[type=range]{accent-color:var(--gold);padding:0}
+@media(max-width:650px){.nav{flex-wrap:wrap;gap:4px}.nav button{flex:1 0 36px;justify-content:center}}
+.syn-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.syn-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.planet-row{display:grid;grid-template-columns:65px minmax(0,1fr) 60px;align-items:center;gap:6px;margin:7px 0;font-size:13px}.planet-row select,.planet-row input{width:100%;padding:6px}.syn-wheel{width:100%;max-height:350px;display:block}.scene-art{width:100%;display:block;border-radius:12px;background:#ead3aa}.scene-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:center}.scene-layout h3{font-size:30px}.scene-controls{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.aspect-row{border-top:1px solid var(--line);padding:10px 0}.aspect-row b{color:var(--gold)}.syn-grid .box{min-width:0}.syn-inputs .box{padding:12px}@media(max-width:850px){.syn-grid,.scene-layout{grid-template-columns:1fr}}@media(max-width:480px){.syn-inputs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="rail">
+<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor"/><ellipse cx="24" cy="24" rx="23" ry="8" transform="rotate(-35 24 24)" fill="none" stroke="currentColor"/><path d="M24 12l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="currentColor"/></svg><div><b>Astro Bluff</b><small>Evidence-minded almanac</small></div></div>
+<div class="eyebrow">Explore</div>
+<nav class="nav" aria-label="Main navigation">
+<button data-view="home" class="active" title="Observatory"><span>✧</span><b>Observatory</b></button>
+<button data-view="zodiac" title="Zodiac atlas"><span>☉</span><b>Zodiac atlas</b></button>
+<button data-view="compat" title="Compatibility studio"><span>♡</span><b>Compatibility</b></button>
+<button data-view="evidence" title="Evidence lab"><span>∑</span><b>Evidence lab</b></button>
+<button data-view="music" title="Music lab"><span>♫</span><b>Music lab</b></button>
+<button data-view="social" title="Conversation cards"><span>◇</span><b>Conversation</b></button>
+<button data-view="words" title="Word cabinet"><span>Aa</span><b>Word cabinet</b></button>
+<button data-view="quiz" title="Quick quiz"><span>?</span><b>Quick quiz</b></button>
+</nav>
+<div class="railfoot">An independent field guide<br>Curiosity edition · 01</div>
+</aside>
+<main>
+<header class="top"><div><span class="eyebrow">Connect &amp; Do</span><span class="muted">The independent social almanac</span></div><span class="edition">Offline edition · 01</span></header>
+<section id="compat" class="view hidden">
+<div class="eyebrow">The relationship studio</div><h2>Two charts, one encounter</h2>
+<p>Explore synastry, the astrological practice of comparing two birth charts. The examples are fictional and the interpretations are symbolic prompts, without demonstrated predictive power.</p>
+<div class="section-head"><h2>Illustrated encounters</h2><small>Original scenes · fictional cases</small></div>
+<div class="scene-controls" id="sceneControls"></div>
+<div class="box scene-layout"><div id="sceneArt"></div><div><div class="eyebrow" id="sceneType"></div><h3 id="sceneTitle"></h3><p class="quote" id="sceneQuote"></p><p id="sceneReading"></p><p class="note" id="sceneReality"></p><button class="linkbtn" id="loadScene" type="button" style="margin-top:12px">Load these example charts →</button></div></div>
+<div class="section-head"><h2>Compare placements</h2></div>
+<p class="muted">Enter the zodiac sign and degree within that sign from each chart. Degrees run from 0 to less than 30. The starting charts are fictional examples. Birth dates alone cannot establish every planet’s position.</p>
+<div class="syn-inputs"><div class="box"><div class="eyebrow">Person A</div><div id="personA"></div></div><div class="box"><div class="eyebrow">Person B</div><div id="personB"></div></div></div>
+<div class="syn-grid" style="margin-top:14px"><div class="box"><h3>Synastry wheel</h3><svg id="synWheel" class="syn-wheel" viewBox="0 0 320 320" role="img" aria-label="Two rings of planetary positions and lines joining selected aspects"></svg><p class="note">Gold markers are A, lilac markers are B. Lines show selected cross-chart aspects. Positions use tropical zodiac longitude.</p></div>
+<div class="box"><h3>Reading the angles</h3><p class="note">The closest cross-chart aspects within 6° appear here. An orb is the distance from an exact aspect.</p><div id="aspectResults" aria-live="polite"></div></div></div>
+<p class="note">This simplified tool uses entered longitudes only. It omits houses, angles, birth-time uncertainty and other chart factors. It does not calculate an overall compatibility score. Ask about consent, needs and behaviour directly.</p>
+</section>
+<section id="evidence" class="view hidden">
+<div class="eyebrow">Research desk · Evidence review</div>
+<h2>Astrology under the microscope</h2>
+<p>What happens when we give a symbolic tradition a testable prediction? Explore the results, the methods and the interesting uncertainties.</p>
+<div class="grid2">
+<article class="box"><div class="eyebrow">Blinded test · 1985</div><h3>The chart-matching challenge</h3><p>Shawn Carlson tested whether astrologers could match natal charts to personality profiles under double-blind conditions. Their matching performance was consistent with chance.</p><p class="note">This tests a specific claim and procedure. It cannot settle every possible claim about astrology.</p><a href="https://doi.org/10.1038/318419a0" target="_blank" rel="noreferrer">Read the Nature paper ↗</a></article>
+<article class="box"><div class="eyebrow">Large samples · 2006</div><h3>Does birth date predict personality?</h3><p>Hartmann, Reuter and Nyborg found no evidence of relevant relationships between date of birth and personality or general intelligence in their large-scale study.</p><p class="note">A useful distinction is between a statistically detectable effect and one that predicts an individual well.</p><a href="https://doi.org/10.1016/j.paid.2005.11.017" target="_blank" rel="noreferrer">Read the study ↗</a></article>
+<article class="box"><div class="eyebrow">Seasonal patterns · 2015</div><h3>Birth month and health records</h3><p>A Columbia study analysed records from about 1.75 million people and found associations between birth month and some conditions. Season can proxy prenatal exposures or social factors.</p><p class="note">The finding does not establish planetary causation. Observational records can contain biases and confounding.</p><a href="https://pubmed.ncbi.nlm.nih.gov/26041386/" target="_blank" rel="noreferrer">Read the SeaWAS study ↗</a></article>
+<article class="box"><div class="eyebrow">Replication · 2016</div><h3>Another hospital, another test</h3><p>A follow-up examined cardiovascular associations in 1,169,599 Mount Sinai patients and reported a late-winter or early-spring peak in the populations studied.</p><p class="note">Replication across sites helps assess robustness. It still leaves the mechanism open.</p><a href="https://doi.org/10.1038/srep33166" target="_blank" rel="noreferrer">Read the replication ↗</a></article>
+<article class="box"><div class="eyebrow">Psychology · 1949</div><h3>The uncannily accurate portrait</h3><p>Bertram Forer gave students the same general personality description, presented as a personal assessment. They tended to rate it as accurate.</p><p class="note">The personal validation effect helps explain why a broad reading can feel specific. Try asking whether the description also fits a stranger.</p><a href="https://doi.org/10.1037/h0059240" target="_blank" rel="noreferrer">Read Forer’s study ↗</a></article>
+<article class="box"><div class="eyebrow">Astronomy · Orbital resonance</div><h3>Jupiter’s cosmic rhythm</h3><p>For roughly every orbit of Ganymede, Europa makes two and Io four. Their gravitational interactions maintain a resonance.</p><p class="note">The 4:2:1 pattern invites comparison with musical ratios. These are orbital periods, not audible notes or evidence of astrological influence.</p><a href="https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/" target="_blank" rel="noreferrer">Read NASA’s explanation ↗</a></article>
+</div>
+<div class="box" style="margin-top:15px"><div class="eyebrow">Interactive statistics</div><h3>The multiple-testing trap</h3><p>Imagine testing many unrelated claims when all are false. With independent tests at a 5% significance threshold, how likely is at least one false positive?</p>
+<label for="testCount">Number of tests <strong id="testLabel">20</strong></label><input id="testCount" type="range" min="1" max="200" value="20" style="width:100%">
+<div class="prob-track"><div id="probBar"></div></div><p id="probResult" aria-live="polite"></p><p class="note">Illustration only. Probability = 1 − 0.95ⁿ under independence and true null hypotheses. Real tests may be correlated.</p></div>
+<div class="box" style="margin-top:15px"><h3>A scientist’s pocket checklist</h3><p>Define the prediction in advance. Blind the assessment. Compare against chance or a baseline. Correct for multiple testing. Report effect sizes and uncertainty. Replicate on new data.</p><p class="quote">“A lovely coincidence. Now, what was the null hypothesis?”</p></div>
+</section>
+<section id="home">
+<div class="hero">
+<div class="hero-copy"><span class="tag">✦ The observatory</span><h1>Astrology, with<br><em>footnotes.</em></h1><p>Learn the symbols, hear the harmonies and examine the evidence. A witty field guide for the scientifically curious in company.</p></div>
+<div class="orbit"><svg id="orrery" viewBox="0 0 360 330" role="img" aria-label="Decorative twelve-sign zodiac wheel with orbital lines"></svg></div>
+</div>
+<div class="lookup"><div><div class="eyebrow">One-second lookup</div><h2>What’s their sign?</h2><p>Choose a birthday for the usual tropical Sun sign.</p></div>
+<div class="fields"><select id="month" aria-label="Birth month"></select><select id="day" aria-label="Birth day"></select><button class="primary" id="lookupBtn">Reveal ✦</button></div><div id="lookupResult" class="result" aria-live="polite"></div></div>
+<div class="section-head"><h2>Pick a rabbit hole</h2><small>Short lessons · hands-on</small></div>
+<div class="cards">
+<article class="card"><div class="icon">♫</div><h3>Music lab</h3><p>Hear intervals and chords. Discover why a fifth feels like a familiar orbit.</p><button class="linkbtn" data-go="music">Open the lab →</button></article>
+<article class="card"><div class="icon">☉</div><h3>Zodiac atlas</h3><p>Learn the twelve signs through elements, symbols and memorable hooks.</p><button class="linkbtn" data-go="zodiac">Explore the atlas →</button></article>
+<article class="card"><div class="icon">◇</div><h3>Conversation cards</h3><p>First introductions, awkward pauses and graceful exits, with a wink.</p><button class="linkbtn" data-go="social">Draw a card →</button></article>
+</div>
+<div class="box" style="margin-top:15px"><div class="eyebrow">For curious minds</div><h3>Does the evidence hold up?</h3><p>Explore blinded tests, birth-season effects and the statistical traps that make coincidence look uncanny.</p><button class="linkbtn" data-go="evidence">Enter the evidence lab →</button></div>
+<div class="box" style="margin-top:15px"><div class="eyebrow">The relationship studio</div><h3>Two charts, one encounter</h3><p>Compare planetary placements through illustrated tales of dates, parties and the group chat.</p><button class="linkbtn" data-go="compat">Explore compatibility →</button></div>
+<div class="word"><span class="eyebrow">Word of the day</span><strong id="dailyWord"></strong><span class="muted" id="dailyDef"></span><button class="linkbtn" data-go="words">Word cabinet →</button></div>
+</section>
+<section id="zodiac" class="view hidden"><h2>Zodiac atlas</h2><p>Explore the symbolic vocabulary of Western tropical astrology. These associations are cultural traditions, and personality predictions lack scientific support.</p><div class="grid2" id="signCards"></div><div class="box" style="margin-top:15px"><h3>Sky versus symbolism</h3><p>The tropical zodiac divides the ecliptic into twelve equal 30° sectors anchored to the March equinox. Astronomical constellations have unequal boundaries. For a natal chart, astrologers use the birth date, time and place.</p></div><div class="section-head"><h2>Beyond the Sun sign</h2></div><div class="grid2" id="astroLessons"></div></section>
+<section id="music" class="view hidden"><h2>Music lab</h2><p>Press a note to hear it, then compare intervals and chords. Audio starts only when you press a play button.</p><div class="grid2"><div class="box"><div class="eyebrow">01 · Pitch</div><h3>Chromatic keyboard</h3><div class="keys" id="keys"></div><p>Each step is a semitone. Twelve semitones make an octave.</p></div><div class="box"><div class="eyebrow">02 · Harmony</div><h3>Chord sampler</h3><div class="chips" id="chordBtns"></div><p id="chordText"></p></div></div><div class="box" style="margin-top:15px"><div class="eyebrow">03 · Pattern</div><h3>Circle of fifths</h3><p>Move clockwise by a perfect fifth. Select a key to hear its major scale.</p><div class="chips" id="fifths"></div><p class="note">The circle orders pitch classes by fifths. Neighbouring major keys share many notes.</p></div><div class="box" style="margin-top:15px"><h3>Cosmic duet</h3><p>A playful analogy: an orbit repeats in time, while an octave doubles frequency. The comparison is metaphorical.</p><div class="chips"><button class="chip" id="octave">Hear octave</button><button class="chip" id="fifth">Hear fifth</button></div></div><div class="section-head"><h2>The bluff book</h2></div><div class="grid2" id="musicLessons"></div></section>
+<section id="social" class="view hidden"><h2>Conversation cards</h2><p>Use the line as a starting point. Follow their interest and leave room for a reply.</p><div class="box"><div class="eyebrow" id="socialType"></div><h3 id="socialTitle"></h3><p class="quote" id="socialLine"></p><p id="socialTip"></p><div class="chips"><button class="primary" id="nextSocial">Next card →</button><button class="chip" id="copySocial">Copy line</button></div><p id="copyStatus" class="note" aria-live="polite"></p></div></section>
+<section id="words" class="view hidden"><h2>Word cabinet</h2><p>Precise words for ordinary moments. Use them sparingly and let context do the work.</p><div class="grid2" id="wordCards"></div></section>
+<section id="quiz" class="view hidden"><h2>Quick quiz</h2><p>Test your ear for ideas and your eye for the zodiac.</p><div class="box"><div class="eyebrow" id="quizProgress"></div><h3 id="quizQuestion"></h3><div class="quiz-options" id="quizOptions"></div><p id="quizFeedback" aria-live="polite"></p><button class="primary" id="nextQuiz" style="margin-top:12px">Next question →</button></div></section>
+<footer class="foot"><details><summary>Sources, scope & reading notes</summary><p>Original lessons and illustrations inspired by the compact teaching format of Joe Bennett’s <i>It’s Easy to Bluff… Music Theory</i> (a.pdf). Astrology reading supplied by the founder includes <i>Astrology Bible</i> by Judy Hall (1.pdf), <i>Astrology For Dummies</i> by Rae Orion (2(1).pdf), <i>Astrology</i> by Madeline Gerwick-Brodeur and Lisa Lenard (3(1).pdf), and the <i>Complete Idiot’s Guide</i> astrology volume (4.pdf). No book illustrations reproduced.</p><ul><li><a href="https://openmusictheory.github.io/keySignatures" target="_blank" rel="noreferrer">Open Music Theory — key signatures and circle of fifths</a></li><li><a href="https://science.nasa.gov/" target="_blank" rel="noreferrer">NASA Science — astronomy</a></li></ul><p>Sun-sign date ranges are approximate. The Sun’s actual sign change depends on year and time. Astrology is a symbolic practice without established predictive validity.</p></details><p style="margin-top:10px">Astro Bluff · Independent educational project · All activities run locally.</p></footer>
+</main>
+</div>
+<script>
+const signs=[
+['Aries','♈','Fire',321,'The spark','First to the starting line.'],
+['Taurus','♉','Earth',420,'The garden','The patient cultivator.'],
+['Gemini','♊','Air',521,'The duet','Two voices in conversation.'],
+['Cancer','♋','Water',621,'The shell','The keeper of the hearth.'],
+['Leo','♌','Fire',723,'The spotlight','A warm theatrical entrance.'],
+['Virgo','♍','Earth',823,'The editor','The beautifully arranged desk.'],
+['Libra','♎','Air',923,'The scales','A graceful negotiation.'],
+['Scorpio','♏','Water',1023,'The deep pool','The mystery beneath the surface.'],
+['Sagittarius','♐','Fire',1122,'The traveller','The long view and the open road.'],
+['Capricorn','♑','Earth',1222,'The summit','A steady climb.'],
+['Aquarius','♒','Air',120,'The inventor','The unexpected idea.'],
+['Pisces','♓','Water',219,'The dreamer','The current of imagination.']];
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const dateText=n=>months[Math.floor(n/100)-1].slice(0,3)+' '+n%100;
+const signAt=n=>{let found=9,latest=-1;for(let i=0;i<12;i++){let start=signs[i][3];if(start<=n&&start>latest){found=i;latest=start}}return found};
+const byId=id=>document.getElementById(id);
+function show(id){['home','zodiac','compat','evidence','music','social','words','quiz'].forEach(v=>byId(v).classList.toggle('hidden',v!==id));document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('active',b.dataset.view===id);b.setAttribute('aria-current',b.dataset.view===id?'page':'false')});window.scrollTo(0,0)}
+document.querySelectorAll('[data-view],[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view||b.dataset.go)));
+const svg=byId('orrery'), ns='http://www.w3.org/2000/svg';
+function shape(tag,attrs,txt){let el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(txt)el.textContent=txt;svg.appendChild(el);return el}
+const cx=180,cy=165;
+for(let i=0;i<56;i++){let x=(i*73+19)%360,y=(i*47+13)%330;shape('circle',{cx:x,cy:y,r:i%4===0?1.4:.7,fill:'#e8c997',opacity:.55})}
+[44,76,104,133,147].forEach((r,i)=>shape('circle',{cx,cy,r,fill:'none',stroke:i===4?'#e5bc79':'#a788ac','stroke-width':i===4?1.5:.75,opacity:i===4?.85:.65}));
+for(let i=0;i<120;i++){let a=i*Math.PI/60,r=i%10===0?136:142;shape('line',{x1:cx+r*Math.sin(a),y1:cy-r*Math.cos(a),x2:cx+147*Math.sin(a),y2:cy-147*Math.cos(a),stroke:'#d9b77e','stroke-width':.8,opacity:.7})}
+signs.forEach((s,i)=>{let a=i*Math.PI/6;shape('text',{x:cx+118*Math.sin(a),y:cy-118*Math.cos(a)+7,fill:'#f0c98c','font-size':22,'text-anchor':'middle','font-family':'Georgia,serif'},s[1]);});
+for(let i=0;i<3;i++)shape('ellipse',{cx,cy,rx:72,ry:25,transform:'rotate('+[0,60,120][i]+' 180 165)',fill:'none',stroke:'#c39cd5','stroke-width':1,opacity:.7});
+for(let i=0;i<32;i++){let a=i*Math.PI/16;shape('line',{x1:cx+27*Math.cos(a),y1:cy+27*Math.sin(a),x2:cx+(i%2?32:39)*Math.cos(a),y2:cy+(i%2?32:39)*Math.sin(a),stroke:'#e5bc79','stroke-width':i%2?.8:1.3})}
+shape('circle',{cx,cy,r:24,fill:'#dbad69',stroke:'#f2d39f','stroke-width':2});
+for(let r of [8,14,20])shape('circle',{cx,cy,r,fill:'none',stroke:'#956633','stroke-width':.7,opacity:.7});
+shape('circle',{cx:239,cy:144,r:5,fill:'#f6cf94'});shape('circle',{cx:135,cy:195,r:4,fill:'#c9a7ec'});
+byId('month').innerHTML=months.map((m,i)=>'<option value="'+(i+1)+'">'+m+'</option>').join('');
+function days(){let m=+byId('month').value,old=+byId('day').value,limit=new Date(2000,m,0).getDate();byId('day').innerHTML=Array.from({length:limit},(_,i)=>'<option>'+(i+1)+'</option>').join('');byId('day').value=Math.min(old||1,limit)}
+byId('month').addEventListener('change',days);days();
+byId('lookupBtn').onclick=()=>{let n=+byId('month').value*100+ +byId('day').value,s=signs[signAt(n)];byId('lookupResult').textContent=s[1]+'  '+s[0]+' · '+s[2]+' · '+s[4]+'. '+s[5]+' Date boundaries are approximate; near a change, check the birth year and time.'};
+byId('day').addEventListener('change',()=>byId('lookupBtn').click());
+byId('month').addEventListener('change',()=>byId('lookupBtn').click());
+signs.forEach((s,i)=>{let next=signs[(i+1)%12][3],d=new Date(2000,Math.floor(next/100)-1,next%100-1),end=(d.getMonth()+1)*100+d.getDate();let el=document.createElement('article');el.className='box';el.innerHTML='<div class="eyebrow">'+s[2]+' · '+dateText(s[3])+' – '+dateText(end)+'</div><h3>'+s[1]+' '+s[0]+'</h3><p><b>'+s[4]+'</b> — '+s[5]+'</p>';byId('signCards').appendChild(el)});
+let audio;
+function play(notes,arpeggio=false){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){byId('chordText').textContent='Audio is unavailable in this browser.';return}
+  audio=audio||new AC();audio.resume();
+  let start=audio.currentTime+.04;
+  notes.forEach((n,i)=>{
+    let t=start+(arpeggio?i*.24:0),osc=audio.createOscillator(),gain=audio.createGain();
+    osc.type='sine';osc.frequency.value=440*Math.pow(2,(n-69)/12);
+    gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.16/Math.sqrt(arpeggio?1:notes.length),t+.025);
+    gain.gain.exponentialRampToValueAtTime(.001,t+.65);
+    osc.connect(gain);gain.connect(audio.destination);osc.start(t);osc.stop(t+.7);
+  });
+}
+const pitches=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+pitches.forEach((p,i)=>{let b=document.createElement('button');b.className='key';b.textContent=p;b.onclick=()=>{play([60+i]);b.classList.add('playing');setTimeout(()=>b.classList.remove('playing'),220)};byId('keys').appendChild(b)});
+const chords=[['C major',[60,64,67],'A major third plus a minor third. Bright is a common description, not a universal rule.'],['C minor',[60,63,67],'A minor third plus a major third. One changed note shifts the colour.'],['C7',[60,64,67,70],'A dominant seventh adds a minor seventh above the root.']];
+chords.forEach(c=>{let b=document.createElement('button');b.className='chip';b.textContent='▶ '+c[0];b.onclick=()=>{play(c[1]);byId('chordText').textContent=c[2]};byId('chordBtns').appendChild(b)});byId('chordText').textContent='Choose a chord to hear its notes together.';
+const fifthNames=['C','G','D','A','E','B','F♯','D♭','A♭','E♭','B♭','F'];
+const fifthRoots=[0,7,2,9,4,11,6,1,8,3,10,5];
+fifthNames.forEach((p,i)=>{let b=document.createElement('button');b.className='chip';b.textContent=p;b.onclick=()=>{document.querySelectorAll('#fifths button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');play([0,2,4,5,7,9,11,12].map(n=>60+fifthRoots[i]+n),true)};byId('fifths').appendChild(b)});
+byId('octave').onclick=()=>play([60,72],true);byId('fifth').onclick=()=>play([60,67],true);
+const social=[
+['British awkwardness','The doorway dilemma','“After you.” “No, after you.” “At this rate we’ll both be late.”','A little self-deprecation can ease a shared awkward moment. Let the other person through.'],
+['First introduction','The low-stakes introduction','“How do you know our host?”','A natural shared context is often the easiest opening. Ask a follow-up about their answer.'],
+['Astrology meets music','The harmonic analogy','“A trine is 120 degrees in a chart. A musical octave is a 2:1 frequency ratio. Both invite pattern spotting, in rather different ways.”','The angle is a geometric definition; its astrological interpretation is symbolic.'],
+['Science-minded company','The evidence opener','“Have you ever found a pattern that vanished when you tested it on a second dataset?”','A good opening for a researcher. Listen to their example before offering one of your own.'],
+['Cosmic conversation','The celestial overture','“Astrology has a lovely vocabulary for tension. In music we might call it dissonance. What makes a conversation interesting for you?”','The analogy is an invitation, not a claim that planets determine personality.'],
+['Meeting a musician','The harmonic question','“Do you prefer a melody that resolves neatly, or one that keeps you in suspense?”','If they mention a piece, ask where you should listen for the effect.'],
+['Meeting a mathematician','The elegant pattern','“The circle of fifths is rather charming. Is there a pattern in your work that gives you the same satisfaction?”','Let them choose the level of detail. Curiosity makes a better introduction than a test.'],
+['First introduction','The generous opener','“What’s been the most interesting thing you’ve come across lately?”','Ask with genuine interest. A book, a meal or a small discovery all count.'],
+['Awkward silence','The musical bridge','“If your week had a soundtrack, would it be a gentle waltz or an experimental jazz solo?”','Offer your own answer first if they seem put on the spot.'],
+['At a party','The cosmic detour','“Do you know your star sign? I’m collecting people’s interpretations of the symbols.”','Keep it playful. If astrology is not their thing, ask what they do enjoy.'],
+['Meeting a scientist','The curious connection','“What’s a beautiful pattern in your field that people tend to overlook?”','Listen for the explanation. Ask one follow-up about the pattern.'],
+['A new acquaintance','The shared discovery','“I’ve been learning why an octave sounds so related to its starting note. Is there a subject you’ve enjoyed falling into lately?”','The detail gives them a thread to pick up. Keep the explanation short.'],
+['Graceful exit','The elegant departure','“I’ve enjoyed this. I’m going to circulate a little, but I hope we get to continue it.”','A clear, warm goodbye is a social skill in its own right.'],
+['Friendly disagreement','The tactful question','“That’s an intriguing interpretation. What led you to it?”','Ask for their reasoning and be willing to revise your own.'],
+['At a concert','The listening question','“Was there a moment in that piece that surprised you?”','A specific question invites a specific answer.'],
+['Introducing two people','The useful introduction','“You both mentioned astronomy earlier. I thought you might enjoy comparing notes.”','Connect people through a shared interest they have actually expressed.'],
+['Light humour','The modest flourish','“I know just enough music theory to recognise when I’m in treble.”','A pun works best delivered lightly. Let it pass if it misses.']
+];
+let si=0;
+function socialCard(){let c=social[si];['socialType','socialTitle','socialLine','socialTip'].forEach((id,i)=>byId(id).textContent=c[i]);byId('copyStatus').textContent=''}
+byId('nextSocial').onclick=()=>{si=(si+1)%social.length;socialCard()};
+byId('copySocial').onclick=async()=>{try{await navigator.clipboard.writeText(social[si][2]);byId('copyStatus').textContent='Copied.'}catch(e){byId('copyStatus').textContent='Select the line above to copy it.'}};socialCard();
+const words=[
+['Perspicacious','per-spih-KAY-shus','Quick to understand or notice things.','“That’s a perspicacious observation.”'],
+['Serendipity','seh-ren-DIP-ih-tee','A fortunate discovery made by chance.','“Meeting here was pure serendipity.”'],
+['Eloquent','EL-uh-kwent','Fluent and persuasive in expression.','“You put that rather eloquently.”'],
+['Laconic','luh-KON-ik','Using very few words.','“His laconic review was simply ‘fine’.”'],
+['Sanguine','SANG-gwin','Optimistic, especially in difficulty.','“I’m cautiously sanguine about the rehearsal.”'],
+['Equivocal','ih-KWIV-uh-kul','Open to more than one interpretation.','“The ending is wonderfully equivocal.”'],
+['Mellifluous','meh-LIF-loo-us','Sweet or smooth sounding.','“Her mellifluous voice suited the ballad.”'],
+['Nuance','NOO-ahns','A subtle difference in meaning or expression.','“There’s a nuance there worth exploring.”'],
+['Ebullient','ih-BUL-yunt','Cheerfully energetic.','“The audience was ebullient after the encore.”'],
+['Pithy','PITH-ee','Brief and full of meaning.','“That’s a pithy way to sum it up.”'],
+['Ameliorate','uh-MEEL-yuh-rayt','To make a difficult situation better.','“A quick introduction might ameliorate the awkwardness.”'],
+['Apropos','ap-ruh-POH','Relevant to the subject at hand.','“That’s quite apropos of our conversation.”']
+];
+let today=Math.floor(Date.now()/86400000)%words.length;
+byId('dailyWord').textContent=words[today][0];byId('dailyDef').textContent=words[today][2];
+words.forEach(w=>{let el=document.createElement('article');el.className='box';el.innerHTML='<div class="eyebrow">'+w[1]+'</div><h3>'+w[0]+'</h3><p>'+w[2]+'</p><p class="quote">'+w[3]+'</p>';byId('wordCards').appendChild(el)});
+const quiz=[
+['How many semitones make an octave?',['7','12','8'],1,'An octave doubles frequency and spans 12 semitones in equal temperament.'],
+['Which element is associated with Libra in tropical astrology?',['Fire','Earth','Air'],2,'Libra belongs to the traditional air group with Gemini and Aquarius.'],
+['What does “laconic” mean?',['Using few words','Very optimistic','Sweet sounding'],0,'A laconic reply is strikingly brief.'],
+['Which note is a perfect fifth above C?',['F','G','A'],1,'C to G spans seven semitones.'],
+['How wide is each tropical zodiac sector?',['30°','45°','60°'],0,'Twelve equal sectors divide the 360° ecliptic.'],
+['What is serendipity?',['A subtle insult','A lucky discovery','A musical pause'],1,'Serendipity describes a fortunate accidental discovery.']
+];
+let qi=0,score=0,answered=false;
+function renderQuiz(){
+  answered=false;
+  const q=quiz[qi], next=byId('nextQuiz'), options=byId('quizOptions');
+  byId('quizProgress').textContent='Question '+(qi+1)+' of '+quiz.length+' · Score '+score;
+  byId('quizQuestion').textContent=q[0];
+  byId('quizFeedback').textContent='Choose an answer to continue.';
+  next.disabled=false;
+  next.textContent=qi===quiz.length-1?'See results →':'Next question →';
+  options.replaceChildren();
+  q[1].forEach((opt,i)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=opt;
+    b.onclick=()=>{
+      if(answered)return;
+      answered=true;
+      if(i===q[2])score++;
+      byId('quizFeedback').textContent=(i===q[2]?'Correct. ':'The answer is '+q[1][q[2]]+'. ')+q[3];
+      Array.from(options.children).forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('selected')});
+    };
+    options.appendChild(b);
+  });
+}
+byId('nextQuiz').type='button';
+byId('nextQuiz').onclick=()=>{
+  if(qi===quiz.length){qi=0;score=0;renderQuiz();return}
+  if(!answered){byId('quizFeedback').textContent='Select one of the answers first.';return}
+  if(qi===quiz.length-1){
+    qi=quiz.length;
+    byId('quizProgress').textContent='Round complete';
+    byId('quizQuestion').textContent=score+' / '+quiz.length+' correct';
+    byId('quizOptions').replaceChildren();
+    byId('quizFeedback').textContent='A good conversation begins with curiosity.';
+    byId('nextQuiz').textContent='Play again';
+    return;
+  }
+  qi++;renderQuiz();
+};
+renderQuiz();
+const astroLessons=[
+['Elements','Fire, earth, air and water','Traditional shorthand links fire with initiative, earth with practicality, air with ideas and water with feeling.','Memory hook: spark, stone, speech, sea.'],
+['Modalities','Three ways to begin','Cardinal signs initiate, fixed signs sustain and mutable signs adapt in the traditional scheme.','Think composer, performer and improviser.'],
+['Planets','A cast of symbols','Astrologers associate Mercury with communication, Venus with affection and Mars with drive. The astronomical planets themselves follow physical orbits.','Ask: what does Mercury symbolise in this chart?'],
+['Aspects','Angles as a vocabulary','A conjunction is near 0°, a square near 90°, a trine near 120° and an opposition near 180°. Astrologers interpret these angular relationships symbolically.','Imagine a protractor for the sky.'],
+['Houses','Twelve areas of life','Astrological houses divide a chart into regions associated with topics such as home, work and relationships. Their calculation depends on birth time and location.','The rising sign refers to the sign on the eastern horizon at birth.'],
+['Astronomy','A moving reference frame','Earth’s axial precession slowly shifts the equinox relative to the stars. Tropical signs and the astronomical constellations therefore do not coincide exactly.','A fine conversation starter for anyone who enjoys coordinate systems.']
+];
+const musicLessons=[
+['Notation','The staff is a map','A staff has five lines. Clefs assign pitches to those lines and spaces. Sharps and flats alter a written pitch by a semitone in common notation.','A clef is the key to reading the map.',null],
+['Modes','A familiar collection, a new centre','D Dorian uses the same pitch classes as C major, but D is the tonal centre. Its raised sixth distinguishes it from D natural minor.','Listen for the centre, not just the collection.',[62,64,65,67,69,71,72,74]],
+['Progressions','A journey home','In C major, C–F–G–C is I–IV–V–I. Roman numerals describe chords by scale degree, so the pattern can be transposed.','Ask a musician how it sounds in another key.',null],
+['History','Classical with a capital C','The Classical period is usually dated roughly 1750–1820. Mozart and Haydn are central figures. The broader classical tradition spans many periods.','A string quartet need not be an orchestra to be classical.',null],
+['Intervals','The distance between notes','A perfect fifth spans seven semitones. An octave spans twelve and has a frequency ratio of 2:1.','Try saying: the same pitch class, an octave higher.',[60,67,72]],
+['Rhythm','Count the pulse','A bar of 4/4 usually has four quarter-note beats. In 3/4, there are three. Meter groups beats into recurring patterns.','Try counting one-two-three over a waltz.',null],
+['Harmony','Three notes make a triad','A major triad stacks a major third and a minor third. A minor triad reverses the order.','Compare C major and C minor: only E changes to E♭.',[60,63,67]],
+['Scales','A pattern of steps','A major scale follows whole, whole, half, whole, whole, whole, half. The pattern can start on any pitch.','A scale is a route; a key gives the notes a tonal centre.',[60,62,64,65,67,69,71,72]],
+['Tempo','Speed and rhythm','Tempo describes the rate of the beat, often measured in beats per minute. Rhythm describes how durations and rests are arranged.','A fast tempo can still carry a very sparse melody.',null],
+['Timbre','The colour of a sound','Timbre helps distinguish a flute from a violin playing the same pitch. Harmonics, attack and envelope all contribute.','Ask someone which instrument they would recognise instantly.',null]
+];
+function lessons(items,target){items.forEach(c=>{let el=document.createElement('article');el.className='box';el.innerHTML='<div class="eyebrow">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p><p class="note">'+c[3]+'</p>';if(c[4]){let b=document.createElement('button');b.className='chip';b.textContent='▶ Hear example';b.style.marginTop='12px';b.onclick=()=>play(c[4],true);el.appendChild(b)}byId(target).appendChild(el)})}
+lessons(astroLessons,'astroLessons');lessons(musicLessons,'musicLessons');
+const socialNote=document.createElement('div');
+socialNote.className='box';socialNote.style.marginTop='15px';
+socialNote.innerHTML='<div class="eyebrow">Social field notes</div><h3>The art of the gracious recovery</h3><p>If a joke falls flat, smile and return to the person. If you forget a name, ask again. “I’m sorry, could you remind me of your name?” is a perfectly serviceable rescue.</p><p class="note">The observational humour of <a href="https://www.verybritishproblems.com/aboutvbp" target="_blank" rel="noreferrer">Rob Temple’s Very British Problems</a> offers a useful inspiration for noticing everyday social friction. These cards are original examples.</p>';
+byId('social').appendChild(socialNote);
+function updateProbability(){
+  const n=Number(byId('testCount').value)||20;
+  const p=1-Math.pow(.95,n);
+  byId('testLabel').textContent=n;
+  byId('probBar').style.width=(p*100)+'%';
+  byId('probResult').textContent=(p*100).toFixed(1)+'% chance of at least one false positive under these assumptions.';
+}
+byId('testCount').addEventListener('input',updateProbability);
+updateProbability();
+// Original illustrated fictional encounters. Longitudes are invented for teaching.
+const planetNames=['Sun','Moon','Mercury','Venus','Mars'];
+const signNames=signs.map(s=>s[0]);
+const examples=[
+ {type:'First date · pace',title:'The menu has become a symposium',quote:'“I asked what you wanted for dinner. We are now debating the nature of soup.”',reading:'A’s Mercury squares B’s Moon in this invented chart. An astrologer might describe a lively exchange in which analysis meets feeling. Ask whether your companion wants a debate or a recommendation.',reality:'The waiter has returned three times. A simple “What sounds good to you?” may rescue the evening.',a:[[5,18],[2,10],[5,12],[6,2],[4,8]],b:[[3,15],[2,12],[3,8],[4,2],[9,5]],scene:0},
+ {type:'House party · attention',title:'Two people, one microphone',quote:'“I love that you both have a story. Perhaps we could hear them in sequence?”',reading:'A’s Sun opposes B’s Sun here. Traditional readings might frame this as a strong encounter with contrasting ways of being seen. An opposition can be an invitation to share the stage.',reality:'The audience would appreciate a turn too. Introduce the storytellers and ask each for the short version.',a:[[4,14],[0,6],[4,20],[5,1],[6,9]],b:[[10,15],[6,9],[10,4],[11,2],[0,20]],scene:1},
+ {type:'Texting · timing',title:'The full stop heard around the world',quote:'“They wrote ‘Fine.’ Is that a mood, or have I invented a punctuation crisis?”',reading:'A’s Mercury opposes B’s Mercury in this example. An astrologer might describe different conversational habits. The aspect cannot tell you what the message meant.',reality:'Ask a low-pressure question or arrange a call. A full stop has no reliable emotional telemetry.',a:[[5,12],[11,17],[5,6],[6,3],[3,9]],b:[[11,14],[1,8],[11,7],[0,1],[9,4]],scene:2},
+ {type:'Love affairs · affection',title:'The extravagant anniversary',quote:'“The string quartet was lovely. I was rather hoping you’d take the bins out.”',reading:'A’s Venus trines B’s Moon in this example. Astrologers often associate this with ease around affection and comfort. The symbolism leaves plenty of room for different ways of showing care.',reality:'Ask what makes your partner feel appreciated. A shared expectation can be more useful than a spectacular surprise.',a:[[11,28],[1,20],[11,21],[0,14],[3,7]],b:[[5,16],[4,15],[5,11],[6,1],[10,20]],scene:3},
+ {type:'Lifestyle · shared space',title:'The thermostat negotiations',quote:'“We appear to have formed a coalition government over the radiator.”',reading:'A’s Mars squares B’s Moon here. A traditional reading might suggest friction between action and comfort. Treat it as a prompt to discuss routines.',reality:'Agree on a temperature range and take turns choosing. The radiator is an innocent party.',a:[[9,11],[5,4],[9,20],[10,3],[0,16]],b:[[3,13],[3,17],[3,5],[4,2],[6,1]],scene:4},
+ {type:'Friendship · collaboration',title:'The plan that became a spreadsheet',quote:'“I said we should go for a walk. You have assigned us deliverables.”',reading:'A’s Mercury sextiles B’s Sun in this chart. Astrologers may interpret the angle as an opportunity for communication and cooperation. Whether the itinerary helps depends on the people.',reality:'Check whether your friend wants a schedule or a leisurely wander. Both are legitimate holidays.',a:[[6,10],[8,5],[6,12],[7,2],[9,11]],b:[[8,13],[11,21],[8,7],[9,1],[0,3]],scene:5}
+];
+const inks=['#704b42','#654a64','#416b69','#ad6e50'];
+function portrait(x,y,scale,variant,pose){
+ const hair=inks[variant%4],skin=['#e8ae82','#ab7356','#f0c39d','#c38e70'][variant%4],coat=['#658b83','#aa7384','#65799a','#b47b54'][variant%4];
+ return '<g transform="translate('+x+' '+y+') scale('+scale+') rotate('+pose+' 0 70)" stroke="#493a40" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+
+ '<path d="M-30 67 Q-45 80 -47 131 L47 131 Q43 81 27 66Z" fill="'+coat+'"/>'+
+ '<path d="M-12 55 L-13 73 Q0 91 15 72 L12 54" fill="'+skin+'"/>'+
+ '<path d="M-27 69 L-13 94 L0 82 L15 96 L29 70 M0 85 L0 130" fill="none"/>'+
+ '<path d="M-36 20 Q-41 -12 -13 -21 Q14 -34 34 -9 Q43 8 31 42 L-31 43Z" fill="'+hair+'"/>'+
+ '<ellipse cx="-31" cy="32" rx="7" ry="10" fill="'+skin+'"/><ellipse cx="31" cy="32" rx="7" ry="10" fill="'+skin+'"/>'+
+ '<path d="M-30 12 Q-27 -10 0 -11 Q31 -9 30 15 L28 42 Q21 65 1 67 Q-22 62 -29 39Z" fill="'+skin+'"/>'+
+ '<path d="M-34 15 Q-32 -17 -6 -21 Q26 -25 34 4 Q18 2 8 -8 Q-7 10 -34 15Z" fill="'+hair+'"/>'+
+ '<path d="M-23 22 Q-14 17 -6 22 M8 22 Q18 17 25 22" fill="none"/>'+
+ '<ellipse cx="-14" cy="29" rx="3" ry="4" fill="#493a40"/><ellipse cx="16" cy="29" rx="3" ry="4" fill="#493a40"/>'+
+ '<path d="M1 29 L-3 40 L4 41 M-11 49 Q0 '+(variant%2?45:57)+' 13 48" fill="none"/>'+
+ (variant%2===0?'<g fill="none"><rect x="-28" y="22" width="23" height="15" rx="5"/><rect x="6" y="22" width="22" height="15" rx="5"/><path d="M-5 27 Q0 24 6 27"/></g>':'')+
+ '<path d="M-38 91 L-24 116 M37 91 L24 116 M-31 4 Q-19 -12 -8 -14" fill="none" opacity=".65"/>'+
+ '<path d="M-38 105 l9 8 m-11 -1 l10 8 M23 103 l9 8 m-11 -1 l9 8" fill="none" opacity=".4"/></g>';
+}
+function drawScene(k){
+ const e=examples[k];
+ const scenery=[
+  '<g fill="#d2ab81"><path d="M20 46 h70 v45 h-70z"/><path d="M26 52 h58 v32 h-58z" fill="#f3dfb9"/><path d="M32 59 h43 m-43 8 h35 m-35 8 h40" fill="none"/></g><path d="M250 21 v16 m-18 12 q18 -28 36 0z" fill="#c89560"/>',
+  '<path d="M20 35 Q169 90 320 35" fill="none"/><g fill="#b77786"><path d="M39 42 l12 3 -8 13z M80 53 l12 3 -9 13z M123 61 l12 2 -8 13z M209 60 l12 -2 -4 15z M252 51 l12 -3 -4 15z M296 40 l12 -4 -5 15z"/></g><g fill="#d9ad67"><path d="M32 76 l3 7 8 2 -7 4 -1 8 -5 -7 -8 -2 7 -5z"/></g>',
+  '<g fill="#f4dfb4"><rect x="22" y="32" width="71" height="53" rx="5"/><rect x="247" y="32" width="71" height="53" rx="5"/></g><g fill="none"><path d="M31 43 h51 m-51 8 h36 m-36 8 h45 M257 44 h49 m-49 9 h30 m-30 9 h40"/></g>',
+  '<g fill="#d6a36d"><path d="M30 30 h50 l-8 12 h-34z M260 30 h50 l-8 12 h-34z"/></g><path d="M55 15 v15 M285 15 v15" fill="none"/><g fill="#b67886"><path d="M104 35 q-8 -10 -12 0 q-1 7 12 14 q13 -7 12 -14 q-4 -10 -12 0z"/></g>',
+  '<g fill="#b88865"><rect x="24" y="43" width="64" height="39" rx="4"/><path d="M30 49 v27 m10 -27 v27 m10 -27 v27 m10 -27 v27 m10 -27 v27" fill="none"/></g><g fill="#759387"><path d="M270 82 q-25 -25 -15 -32 q16 6 20 28 q-2 -33 14 -41 q9 20 -8 42 q14 -20 28 -19 q-2 17 -28 25z"/><path d="M261 82 h30 l-5 18 h-20z" fill="#bd8967"/></g>',
+  '<g fill="#e6c397"><path d="M25 28 h64 v57 h-64z M251 28 h64 v57 h-64z"/></g><g fill="none"><path d="M32 38 h49 m-49 9 h49 m-49 9 h49 m-49 9 h49 m-36 -33 v42 m14 -42 v42 M258 71 l13 -18 12 8 20 -22"/></g>'
+ ];
+ let props='';
+ if(k===0)props='<g transform="rotate(-9 160 213)"><rect x="119" y="183" width="80" height="63" rx="4" fill="#fff0ce"/><path d="M129 198 h55 m-55 9 h43 m-43 9 h50 m-50 9 h33" fill="none"/></g><path d="M220 224 h33 l-4 19 h-25z" fill="#fff0ce"/><path d="M253 227 q18 0 3 12 h-6" fill="none"/>';
+ if(k===1)props='<g transform="translate(163 150) rotate(18)"><rect x="-5" y="0" width="10" height="64" rx="4" fill="#735c67"/><ellipse cy="-6" rx="13" ry="19" fill="#d5ae7d"/><path d="M-9 -14 h18 m-20 7 h22 m-19 7 h16" fill="none"/></g>';
+ if(k===2)props='<g transform="translate(151 168) rotate(-10)"><rect width="52" height="76" rx="8" fill="#554857"/><rect x="5" y="7" width="42" height="59" rx="4" fill="#f9e6bc"/><path d="M11 19 h29 v15 h-20 l-6 5 v-5 h-3z" fill="#a0b9a5"/><text x="25" y="29" font-size="10" text-anchor="middle" stroke="none" fill="#493a40">Fine.</text></g>';
+ if(k===3)props='<g fill="#d48282"><path d="M144 200 q-23 -19 -26 -3 q-3 14 26 30 q29 -16 26 -30 q-3 -16 -26 3z"/></g><path d="M191 219 q6 -31 13 -42 m-11 35 q-18 -16 -23 -8 m28 -13 q13 -18 23 -15" fill="none"/><g fill="#b77d98"><circle cx="205" cy="175" r="8"/><circle cx="223" cy="175" r="6"/></g>';
+ if(k===4)props='<g transform="translate(143 177)"><rect width="61" height="49" rx="7" fill="#f3dfb9"/><circle cx="30" cy="23" r="14" fill="#d7ad7e"/><path d="M30 23 l8 -8 M10 40 h40" fill="none"/></g>';
+ if(k===5)props='<g transform="translate(136 178) rotate(-5)"><rect width="67" height="60" rx="3" fill="#f9e9c7"/><path d="M8 13 h50 v36 h-50z M8 24 h50 M8 36 h50 M24 13 v36 M41 13 v36" fill="none"/><path d="M11 20 l5 3 5 -7" fill="none" stroke="#658b83"/></g>';
+ byId('sceneArt').innerHTML='<svg class="scene-art" viewBox="0 0 340 260" role="img" aria-label="Original illustrated scene: '+e.title+'">'+
+ '<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 L6 0" stroke="#976f59" stroke-width=".55" opacity=".24"/></pattern></defs>'+
+ '<rect width="340" height="260" fill="#ead3aa"/><rect width="340" height="260" fill="url(#hatch)"/>'+
+ '<g stroke="#8d6b5d" stroke-width="1.5" fill="none"><rect x="12" y="12" width="316" height="236" rx="8"/><path d="M19 117 H321 M19 120 H321"/>'+
+ '<path d="M136 23 h68 v72 h-68z M170 23 v72 M136 59 h68"/><circle cx="185" cy="42" r="10" fill="#d7a66b"/>'+
+ '<path d="M139 87 l12 -18 17 18 13 -13 20 16 M21 140 l12 -9 10 9 M296 140 l12 -9 12 9"/></g>'+
+ '<g stroke="#765448" stroke-width="1.5" stroke-linecap="round">'+scenery[k]+'</g>'+
+ portrait(75,82,1.05,k%4,[8,13,-5,6,12,4][k])+portrait(267,82,1.05,(k+1)%4,[-8,-13,6,-10,-4,-8][k])+
+ '<path d="M18 229 Q170 216 322 229 L322 244 H18Z" fill="#bf906b" stroke="#493a40" stroke-width="2"/>'+
+ '<g stroke="#493a40" stroke-width="1.6" stroke-linejoin="round">'+props+'</g>'+
+ '<g stroke="#493a40" stroke-width="1.4" fill="#fff0d4"><path d="M112 18 Q170 9 225 18 Q239 31 225 47 L147 47 L118 61 L126 46 Q106 42 112 18Z"/></g>'+
+ '<g fill="#493a40" font-family="Georgia,serif" font-size="12" text-anchor="middle"><text x="172" y="35">'+['Soup?','And another…','Fine.','For you!','Too warm?','A spreadsheet?'][k]+'</text></g>'+
+ '<g fill="#684d42" font-family="Georgia,serif" font-size="9" letter-spacing="1"><text x="24" y="239">FIELD NOTES</text><text x="316" y="240" text-anchor="end">PLATE 0'+(k+1)+'</text></g></svg>';
+}
+let sceneIndex=0, chartControls=[[],[]], chartData=[examples[0].a.map(a=>a.slice()),examples[0].b.map(a=>a.slice())];
+function selectScene(k){
+ sceneIndex=k;const e=examples[k];
+ ['sceneType','sceneTitle','sceneQuote','sceneReading','sceneReality'].forEach((id,i)=>byId(id).textContent=[e.type,e.title,e.quote,e.reading,e.reality][i]);
+ drawScene(k);
+ Array.from(byId('sceneControls').children).forEach((b,i)=>{b.classList.toggle('selected',i===k);b.setAttribute('aria-pressed',String(i===k))});
+}
+examples.forEach((e,i)=>{let b=document.createElement('button');b.type='button';b.className='chip';b.textContent=e.type.split(' · ')[0];b.onclick=()=>selectScene(i);byId('sceneControls').appendChild(b)});
+function makeControls(person,id){
+ planetNames.forEach((name,i)=>{
+  let row=document.createElement('div');row.className='planet-row';
+  let label=document.createElement('label');label.textContent=name;label.htmlFor='sign'+person+i;
+  let sel=document.createElement('select');sel.id='sign'+person+i;sel.setAttribute('aria-label','Person '+(person?'B':'A')+' '+name+' sign');
+  signNames.forEach((s,j)=>{let o=document.createElement('option');o.value=j;o.textContent=s;sel.appendChild(o)});
+  let deg=document.createElement('input');deg.type='number';deg.min=0;deg.max=29.99;deg.step=.01;deg.setAttribute('aria-label',name+' degree for person '+(person?'B':'A'));
+  sel.value=String(chartData[person][i][0]);deg.value=String(chartData[person][i][1]);
+  const change=()=>{let d=Number(deg.value);if(deg.value===''||!Number.isFinite(d)||d<0||d>=30){deg.setCustomValidity('Enter a degree from 0 to less than 30.');deg.reportValidity();return}deg.setCustomValidity('');chartData[person][i]=[Number(sel.value),d];renderChart()};
+  sel.addEventListener('change',change);deg.addEventListener('change',change);
+  row.appendChild(label);row.appendChild(sel);row.appendChild(deg);byId(id).appendChild(row);chartControls[person].push([sel,deg]);
+ });
+}
+const aspectTypes=[['Conjunction',0,'shared emphasis'],['Sextile',60,'an opening for cooperation'],['Square',90,'a possible point of friction'],['Trine',120,'an easy flow'],['Opposition',180,'a pull between different needs']];
+const themes={Sun:'identity',Moon:'emotional needs',Mercury:'communication',Venus:'affection',Mars:'initiative'};
+function aspects(){
+ let out=[];
+ chartData[0].forEach((a,i)=>chartData[1].forEach((b,j)=>{
+  let d=Math.abs((a[0]*30+a[1])-(b[0]*30+b[1]));d=Math.min(d,360-d);
+  aspectTypes.forEach(t=>{let orb=Math.abs(d-t[1]);if(orb<=6)out.push({i,j,t,orb})});
+ }));
+ return out.sort((a,b)=>a.orb-b.orb);
+}
+function renderChart(){
+ const svg=byId('synWheel'),ns='http://www.w3.org/2000/svg';svg.replaceChildren();
+ const add=(tag,attrs,txt)=>{let el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(txt!==undefined)el.textContent=txt;svg.appendChild(el)};
+ const point=(deg,r)=>[160+r*Math.sin(deg*Math.PI/180),160-r*Math.cos(deg*Math.PI/180)];
+ [54,88,115,145].forEach(r=>add('circle',{cx:160,cy:160,r,fill:'none',stroke:'#8e7697','stroke-width':1}));
+ signs.forEach((s,i)=>{let a=point(i*30,115),b=point(i*30,145),p=point(i*30+15,130);add('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#8e7697'});add('text',{x:p[0],y:p[1]+5,'text-anchor':'middle',fill:'#e5bc79','font-size':18},s[1])});
+ let pairs=aspects();
+ pairs.slice(0,4).forEach(o=>{let a=chartData[0][o.i],b=chartData[1][o.j],p=point(a[0]*30+a[1],87),q=point(b[0]*30+b[1],54);add('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:o.t[1]===90?'#e5a9b9':'#c5aff4','stroke-width':1.5,opacity:.8})});
+ const glyphs=['☉','☽','☿','♀','♂'];
+ chartData.forEach((list,person)=>list.forEach((a,i)=>{let p=point(a[0]*30+a[1],person?54:88);add('circle',{cx:p[0],cy:p[1],r:9,fill:person?'#c5aff4':'#e5bc79'});add('text',{x:p[0],y:p[1]+4,'text-anchor':'middle',fill:'#241b2b','font-size':12},glyphs[i])}));
+ const result=byId('aspectResults');result.replaceChildren();
+ if(!pairs.length){result.textContent='No aspects within the selected 6° orb.';return}
+ pairs.slice(0,5).forEach(o=>{let row=document.createElement('div');row.className='aspect-row';row.innerHTML='<b>A '+planetNames[o.i]+' · '+o.t[0]+' · B '+planetNames[o.j]+'</b><p class="note">'+o.orb.toFixed(1)+'° orb. In traditional language, '+themes[planetNames[o.i]]+' meets '+themes[planetNames[o.j]]+' through '+o.t[2]+'.</p>';result.appendChild(row)});
+}
+makeControls(0,'personA');makeControls(1,'personB');
+byId('loadScene').onclick=()=>{let e=examples[sceneIndex];chartData=[e.a.map(a=>a.slice()),e.b.map(a=>a.slice())];chartControls.forEach((list,p)=>list.forEach((c,i)=>{c[0].value=String(chartData[p][i][0]);c[1].value=String(chartData[p][i][1]);c[1].setCustomValidity('')}));renderChart()};
+selectScene(0);renderChart();
+</script>
+</body>
+</html>
